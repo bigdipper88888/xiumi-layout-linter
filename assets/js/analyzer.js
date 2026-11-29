@@ -167,6 +167,23 @@
         }
       });
     });
+
+    // 图片地址规范化：懒加载、协议相对地址、微信图床 http
+    doc.body.querySelectorAll('img').forEach(function (img) {
+      const lazy = img.getAttribute('data-src') || img.getAttribute('data-original') ||
+        img.getAttribute('data-actualsrc') || img.getAttribute('data-lazy-src');
+      let src = (img.getAttribute('src') || '').trim();
+      const placeholder = !src || /^about:blank/i.test(src) ||
+        (/^data:image\/(gif|png|svg\+xml)/i.test(src) && src.length < 700);
+      if (lazy && placeholder) src = lazy.trim();
+
+      if (src.indexOf('//') === 0) src = 'https:' + src;
+      if (/^http:\/\/([^/]+\.)?qpic\.cn/i.test(src)) src = src.replace(/^http:/i, 'https:');
+      if (src) img.setAttribute('src', src);
+      if (/qpic\.cn|mmbiz/i.test(src)) img.setAttribute('referrerpolicy', 'no-referrer');
+      img.setAttribute('loading', 'eager');
+    });
+
     return doc;
   }
 
@@ -471,9 +488,13 @@
       }
 
       const totalChars = blocks.reduce(function (sum, b) { return sum + b.chars; }, 0);
-      const images = Array.prototype.slice.call(body.querySelectorAll('img')).filter(function (img) {
+      const images = Array.prototype.slice.call(body.querySelectorAll('img'));
+      const measuredImages = images.filter(function (img) {
         return img.getBoundingClientRect().width > 0;
       });
+      const imagesFailed = images.filter(function (img) {
+        return img.complete && img.naturalWidth === 0;
+      }).length;
       const bodyParagraphs = blocks.filter(function (b) {
         return !b.isHeading && b.chars >= 15 && !SIGNATURE_RE.test(b.text.split('\n')[0]) && b.align !== 'center';
       });
@@ -623,7 +644,7 @@
       });
 
       /* ---- 规则 11：图片宽度 ---- */
-      images.forEach(function (img) {
+      measuredImages.forEach(function (img) {
         const rect = img.getBoundingClientRect();
         const lintId = img.getAttribute('data-lint-id');
         if (rect.width > bodyWidth + 1) {
@@ -705,6 +726,7 @@
         chars: totalChars,
         paragraphs: blocks.length,
         images: images.length,
+        imagesFailed: imagesFailed,
         headings: headings.length,
         baseSize: baseSize,
         minInset: insets.length ? round1(Math.min.apply(null, insets)) : 0,
@@ -787,6 +809,7 @@
           const context = canvas.getContext('2d', { willReadFrequently: true });
           if (context) {
             images.forEach(function (img) {
+              if (!img.complete || img.naturalWidth === 0) return;
               try {
                 context.clearRect(0, 0, 28, 28);
                 context.drawImage(img, 0, 0, 28, 28);
@@ -919,8 +942,17 @@
       '[data-lint-sev="warn"]{outline:2px dashed #c9891f !important;outline-offset:2px;background:rgba(201,137,31,.05) !important;}',
       '[data-lint-sev="info"]{outline:1px dotted #4a7d63 !important;outline-offset:2px;}',
       '.lx-active{box-shadow:0 0 0 4px rgba(29,107,71,.28) !important;transition:box-shadow .2s ease;}',
+      '.lx-img-broken{outline:1px dashed #c9c2ac !important;outline-offset:2px;background:#f8f5ea !important;}',
       '</style></head><body>',
       fragment,
+      '<script>',
+      'document.querySelectorAll("img").forEach(function(img){',
+      '  function mark(){ if (!img.complete || img.naturalWidth === 0) { img.classList.add("lx-img-broken"); if (!img.alt) img.alt = "图片未能加载"; } }',
+      '  img.addEventListener("error", mark);',
+      '  img.addEventListener("load", function(){ img.classList.remove("lx-img-broken"); });',
+      '  if (img.complete) mark();',
+      '});',
+      '</scr' + 'ipt>',
       '</body></html>'
     ].join('');
   }

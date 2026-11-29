@@ -396,6 +396,14 @@ button { font-family: inherit; }
 }
 
 .paste-zone img { max-width: 100%; height: auto; }
+.paste-zone img.is-broken {
+  min-height: 26px;
+  outline: 1px dashed #c9b98f;
+  outline-offset: 2px;
+  background: #f8f5ea;
+  color: #8a7a58;
+  font-size: 11px;
+}
 .paste-zone p { margin: 0; }
 
 .code-area {
@@ -843,6 +851,17 @@ kbd {
   font-size: 9.5px;
   font-style: normal;
   font-weight: 400;
+}
+
+.image-note {
+  margin: -4px 0 14px;
+  padding: 8px 11px;
+  border: 1px solid #eadbbc;
+  border-radius: 8px;
+  background: #fbf3df;
+  color: #8a5a10;
+  font-size: 11.5px;
+  line-height: 1.65;
 }
 
 /* 文章色卡 */

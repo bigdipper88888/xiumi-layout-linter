@@ -107,6 +107,19 @@
   /* ------------------------------------------------------------------ *
    * 输入：粘贴
    * ------------------------------------------------------------------ */
+  function watchImages(root) {
+    $$('img', root).forEach(function (img) {
+      const mark = function () {
+        if (img.naturalWidth > 0) return;
+        img.classList.add('is-broken');
+        if (!img.alt) img.alt = '图片未能加载';
+      };
+      img.addEventListener('error', mark);
+      img.addEventListener('load', function () { img.classList.remove('is-broken'); });
+      if (img.complete) mark();
+    });
+  }
+
   function syncPasteMeta() {
     const chars = (el.pasteZone.innerText || '').replace(/\s/g, '').length;
     const images = el.pasteZone.querySelectorAll('img').length;
@@ -128,6 +141,7 @@
     if (html) {
       const clean = XiumiLinter.sanitize(html);
       el.pasteZone.innerHTML = clean.body.innerHTML;
+      watchImages(el.pasteZone);
       toast('已接收富文本，共 ' + el.pasteZone.querySelectorAll('img').length + ' 张图');
     } else if (text) {
       el.pasteZone.textContent = text;
@@ -275,6 +289,7 @@
     setTab('paste');
     const clean = XiumiLinter.sanitize(window.SAMPLE_ARTICLE || '');
     el.pasteZone.innerHTML = clean.body.innerHTML;
+    watchImages(el.pasteZone);
     syncPasteMeta();
     toast('示例已载入，点击「开始检测」');
   });
@@ -398,6 +413,11 @@
         ? stats.lineHeightMin.toFixed(2)
         : stats.lineHeightMin.toFixed(2) + '–' + stats.lineHeightMax.toFixed(2));
 
+    const imageNote = stats.imagesFailed > 0
+      ? '<p class="image-note">有 ' + stats.imagesFailed + ' 张图片未能加载，可能是图床防盗链或网络问题。' +
+        '图片宽度、结尾图和色卡取色会受影响，文字类规则不受影响。</p>'
+      : '';
+
     el.resultBody.innerHTML =
       '<div class="result-body">' +
         '<div class="score-card">' +
@@ -422,6 +442,7 @@
           '<div class="stat"><span>图片</span><strong>' + stats.images + '<em>张</em></strong></div>' +
           '<div class="stat"><span>预计阅读</span><strong>' + stats.readingMinutes + '<em>分钟</em></strong></div>' +
         '</div>' +
+        imageNote +
         paletteHtml(result.palette) +
         '<div class="result-toolbar">' +
           '<div class="filters">' + filters + '</div>' +
@@ -698,6 +719,7 @@
     const params = new URLSearchParams(window.location.search);
     if (params.get('demo') === '1') {
       el.pasteZone.innerHTML = XiumiLinter.sanitize(window.SAMPLE_ARTICLE || '').body.innerHTML;
+      watchImages(el.pasteZone);
       syncPasteMeta();
       runCheck().then(function () {
         if (params.get('preview') === '1' && state.result) openPreview(null);

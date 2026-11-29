@@ -140,6 +140,14 @@
           name: '莫名空格空行',
           html: BASE('<section style="font-size:16px;line-height:1.9;"><p style="margin:0;text-indent:2em;">正文里有两个空格  ，还有标点前的空格 ，以及写在行尾的空格 </p><p style="margin:0;"><br><br></p></section>'),
           check: function (r) { assert('空格与空行 → stray 警告', hasRule(r, 'stray', 'warn')); }
+        },
+        {
+          name: '图片地址规范化',
+          html: BASE('<section style="font-size:16px;line-height:1.9;"><p style="margin:0;text-indent:2em;">正文后面的图片使用了懒加载属性，应该先取 data-src，再按真实地址检测。</p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="' + IMG + '" style="width:100%;display:block;" alt="懒加载图片"></section>'),
+          check: function (r) {
+            assert('懒加载图片计入统计', r.stats.images >= 1, 'images=' + r.stats.images);
+            assert('图片 src 已规范化', r.previewHtml.indexOf('data:image/svg+xml') !== -1);
+          }
         }
       ];
 
