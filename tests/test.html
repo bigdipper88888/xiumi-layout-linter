@@ -187,6 +187,9 @@
         const thumb = XiumiLinter.sanitize('<img src="https://mmbiz.qpic.cn/mmbiz_png/abc/64?wx_fmt=png">');
         assert('微信缩略图路径改为 /640', thumb.querySelector('img').getAttribute('src').indexOf('/640?wx_fmt=png') !== -1, thumb.querySelector('img').getAttribute('src'));
 
+        const xiumi = XiumiLinter.sanitize('<img src="https://img.xiumi.us/xmi/ua/demo/i/test.png?x-oss-process=style/xmwx">');
+        assert('秀米图床自动去掉 Referer', xiumi.querySelector('img').getAttribute('referrerpolicy') === 'no-referrer');
+
         const passed = results.filter(function (r) { return r.pass; }).length;
         const failed = results.length - passed;
         const lines = results.map(function (r) {

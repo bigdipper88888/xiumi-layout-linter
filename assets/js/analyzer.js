@@ -183,7 +183,8 @@
         src = src.replace(/\/(?:64|128)(?=[?#]|$)/, '/640');
       }
       if (src) img.setAttribute('src', src);
-      if (/qpic\.cn|mmbiz/i.test(src)) img.setAttribute('referrerpolicy', 'no-referrer');
+      // 秀米图床会校验 Referer：来自 github.io 等外部站点会 403，去掉 Referer 才能加载
+      if (/^https?:\/\//i.test(src)) img.setAttribute('referrerpolicy', 'no-referrer');
       img.setAttribute('loading', 'eager');
     });
 
