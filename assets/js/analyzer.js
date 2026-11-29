@@ -492,9 +492,10 @@
       const measuredImages = images.filter(function (img) {
         return img.getBoundingClientRect().width > 0;
       });
-      const imagesFailed = images.filter(function (img) {
+      const failedImages = images.filter(function (img) {
         return img.complete && img.naturalWidth === 0;
-      }).length;
+      });
+      const imagesFailed = failedImages.length;
       const bodyParagraphs = blocks.filter(function (b) {
         return !b.isHeading && b.chars >= 15 && !SIGNATURE_RE.test(b.text.split('\n')[0]) && b.align !== 'center';
       });
@@ -727,6 +728,11 @@
         paragraphs: blocks.length,
         images: images.length,
         imagesFailed: imagesFailed,
+        failedImageUrls: failedImages.map(function (img) {
+          return img.currentSrc || img.getAttribute('src') || '';
+        }).filter(function (src) {
+          return /^https?:\/\//i.test(src);
+        }).slice(0, 6),
         headings: headings.length,
         baseSize: baseSize,
         minInset: insets.length ? round1(Math.min.apply(null, insets)) : 0,

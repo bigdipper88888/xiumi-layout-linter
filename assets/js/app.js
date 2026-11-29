@@ -413,10 +413,20 @@
         ? stats.lineHeightMin.toFixed(2)
         : stats.lineHeightMin.toFixed(2) + '–' + stats.lineHeightMax.toFixed(2));
 
-    const imageNote = stats.imagesFailed > 0
-      ? '<p class="image-note">有 ' + stats.imagesFailed + ' 张图片未能加载，可能是图床防盗链或网络问题。' +
-        '图片宽度、结尾图和色卡取色会受影响，文字类规则不受影响。</p>'
-      : '';
+    let imageNote = '';
+    if (stats.imagesFailed > 0) {
+      const failedUrls = stats.failedImageUrls || [];
+      imageNote = '<details class="image-note">' +
+        '<summary><b>有 ' + stats.imagesFailed + ' 张图片未能加载</b><span>查看地址</span></summary>' +
+        '<p>可能是图床防盗链或网络问题。图片宽度、结尾图和色卡取色会受影响，文字类规则不受影响。</p>' +
+        (failedUrls.length
+          ? '<ul class="failed-urls">' + failedUrls.map(function (url) {
+            return '<li><code>' + escapeHtml(url) + '</code>' +
+              '<button class="url-copy" type="button" data-copy-url="' + escapeHtml(url) + '">复制</button></li>';
+          }).join('') + '</ul>'
+          : '') +
+        '</details>';
+    }
 
     el.resultBody.innerHTML =
       '<div class="result-body">' +
@@ -497,6 +507,12 @@
     $$('[data-hex]', el.resultBody).forEach(function (button) {
       button.addEventListener('click', function () {
         copyText(button.dataset.hex, '已复制 ' + button.dataset.hex);
+      });
+    });
+
+    $$('[data-copy-url]', el.resultBody).forEach(function (button) {
+      button.addEventListener('click', function () {
+        copyText(button.dataset.copyUrl, '图片地址已复制');
       });
     });
   }
