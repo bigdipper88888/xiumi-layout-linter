@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>秀米排版体检 · 使用指南</title>
+<style>
+  :root {
+    --paper: #f5f1e6;
+    --surface: #fffdf8;
+    --ink: #17251d;
+    --soft: #33463c;
+    --muted: #66766c;
+    --line: #ddd7c5;
+    --green: #1d6b47;
+    --green-dark: #123d2b;
+    --green-soft: #e6efe6;
+    --amber: #b0761b;
+    --amber-soft: #f8efdb;
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --mono: "SFMono-Regular", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1080px;
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(circle at 88% 4%, rgba(210, 226, 206, .62), transparent 30%),
+      radial-gradient(circle at 4% 38%, rgba(255, 255, 255, .8), transparent 26%);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 19px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  p { margin: 0; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 700; margin: 0; letter-spacing: -.01em; }
+  img { display: block; max-width: 100%; }
+
+  .page { padding: 0 72px 88px; }
+
+  /* hero */
+  .hero { padding: 64px 0 54px; border-bottom: 1px solid var(--line); }
+  .brandline { display: flex; align-items: center; gap: 14px; color: var(--green); font-size: 15px; font-weight: 600; letter-spacing: .12em; }
+  .brandline img { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 8px 18px -10px rgba(18, 61, 43, .8); }
+  .brandline small { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; font-weight: 400; letter-spacing: .2em; }
+
+  .hero h1 { margin-top: 34px; font-size: 72px; line-height: 1.18; }
+  .hero h1 em { color: var(--green); font-style: normal; }
+  .hero .lede { margin-top: 24px; max-width: 780px; color: var(--soft); font-size: 21px; line-height: 1.85; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 0; padding: 0; list-style: none; }
+  .chips li { padding: 7px 15px; border: 1px solid #cfdacb; border-radius: 999px; background: rgba(255, 253, 248, .72); color: var(--green-dark); font-size: 14px; }
+
+  /* step */
+  .step { padding: 58px 0 54px; border-bottom: 1px solid var(--line); }
+  .step:last-of-type { border-bottom: 0; }
+  .step-head { display: flex; align-items: flex-start; gap: 24px; }
+  .step-num {
+    flex: none;
+    font-family: var(--serif);
+    font-size: 64px;
+    line-height: 1;
+    color: var(--green);
+    letter-spacing: -.04em;
+  }
+  .step-kicker { color: var(--muted); font-size: 12px; letter-spacing: .24em; text-transform: uppercase; }
+  .step h2 { margin-top: 4px; font-size: 36px; line-height: 1.35; }
+
+  .step-body { margin-top: 30px; padding-left: 88px; }
+  .step-body > p { color: var(--soft); }
+  .step-body > p + p { margin-top: 12px; }
+  .step-body b { color: var(--green-dark); }
+  .step-body code {
+    padding: 2px 7px;
+    border: 1px solid #ddd6c2;
+    border-radius: 5px;
+    background: var(--surface);
+    font-family: var(--mono);
+    font-size: .82em;
+    color: var(--green-dark);
+  }
+  .points { margin: 16px 0 0; padding: 0; list-style: none; }
+  .points li { position: relative; padding-left: 24px; color: var(--soft); font-size: 18px; }
+  .points li + li { margin-top: 6px; }
+  .points li::before { content: ""; position: absolute; left: 3px; top: 13px; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+
+  .tip {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 14px 18px;
+    border: 1px dashed #d8c9a4;
+    border-radius: 12px;
+    background: var(--amber-soft);
+    color: #7d5a18;
+    font-size: 16px;
+    line-height: 1.72;
+  }
+  .tip b { flex: none; color: #8a5a10; font-weight: 700; }
+
+  /* screenshot frame */
+  figure.shot {
+    margin: 28px 0 0;
+    border: 1px solid #ded7c5;
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 26px 50px -34px rgba(23, 37, 29, .55);
+    overflow: hidden;
+  }
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 16px;
+    border-bottom: 1px solid #ece5d3;
+    background: #faf6ea;
+  }
+  .chrome i { width: 8px; height: 8px; border-radius: 50%; background: #d8cfb7; }
+  .chrome i:first-child { background: #d9a89a; }
+  .chrome i:nth-child(2) { background: #dfc992; }
+  .chrome i:nth-child(3) { background: #a9c3a6; }
+  .chrome span { margin-left: 8px; color: #98a293; font-size: 11px; letter-spacing: .04em; }
+  figure.shot img { width: 100%; height: auto; }
+  figcaption { padding: 10px 18px 14px; color: var(--muted); font-size: 13px; }
+
+  .split { display: grid; grid-template-columns: 1fr 440px; gap: 34px; align-items: start; }
+  .split.reverse { grid-template-columns: 440px 1fr; }
+  .split .shot { margin-top: 0; }
+  .split .text { padding-top: 4px; }
+
+  .wide-shot { margin-top: 30px; }
+  .wide-shot .shot { margin-top: 0; }
+
+  /* score mini table */
+  .score-table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 15px; }
+  .score-table td { padding: 7px 0; border-bottom: 1px solid #e9e2d0; color: var(--muted); }
+  .score-table td:first-child { width: 84px; color: var(--green-dark); font-weight: 700; font-family: var(--mono); font-size: 13px; }
+  .score-table tr:last-child td { border-bottom: 0; }
+
+  /* export */
+  .export-grid { display: grid; grid-template-columns: 1fr 330px; gap: 34px; align-items: start; }
+  .export-grid .shot { margin-top: 18px; }
+  .tool-strip { margin-top: 12px; }
+  .tool-strip img { width: 100%; border: 1px solid #e4ddca; border-radius: 12px; }
+  .report-thumb { margin: 0; }
+  .report-thumb img { width: 100%; border-radius: 16px; box-shadow: 0 24px 46px -30px rgba(23, 37, 29, .6); border: 1px solid #ded7c5; }
+  .report-thumb figcaption { padding: 10px 4px 0; color: var(--muted); font-size: 13px; text-align: center; }
+
+  /* faq */
+  .faq { padding: 54px 0 8px; }
+  .faq h2 { font-size: 30px; }
+  .faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  .faq-item { padding: 20px 20px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 253, 248, .78); }
+  .faq-item h3 { font-family: var(--sans); font-size: 16px; font-weight: 700; }
+  .faq-item p { margin-top: 7px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+
+  /* footer */
+  .footer {
+    margin: 48px -72px 0;
+    padding: 40px 72px 44px;
+    background: var(--green-dark);
+    color: #e9e6d6;
+  }
+  .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .footer-logo { display: flex; align-items: center; gap: 12px; }
+  .footer-logo img { width: 40px; height: 40px; border-radius: 10px; }
+  .footer-logo b { font-family: var(--serif); font-size: 21px; color: #fbf6e7; }
+  .footer-logo span { display: block; margin-top: 2px; color: #a9bda9; font-size: 11px; letter-spacing: .1em; }
+  .footer-url { color: #bcd0bf; font-family: var(--mono); font-size: 12px; }
+  .footer-note { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .14); color: #9fb39f; font-size: 12px; line-height: 1.8; }
+
+  @media print {
+    body { background: #fff; }
+    .step { break-inside: avoid; }
+    .footer { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="brandline">
+      <img src="../assets/img/icon-512.png" alt="">
+      <div>
+        秀米排版体检
+        <small>XIUMI LAYOUT LINTER</small>
+      </div>
+    </div>
+    <h1>发推送之前，<br>先给排版做个<em>体检</em>。</h1>
+    <p class="lede">从秀米复制图文，到拿到得分、修改建议、配色色卡和可发群的报告长图——这份指南带第一次使用的部员走完整个流程。</p>
+    <ul class="chips">
+      <li>14 项规范自检</li>
+      <li>粘贴即测 · 无需安装</li>
+      <li>本地运行 · 内容不上传</li>
+      <li>可导出 PNG / Markdown</li>
+    </ul>
+  </header>
+
+  <section class="step">
+    <div class="step-head">
+      <div class="step-num">01</div>
+      <div>
+        <p class="step-kicker">Open</p>
+        <h2>用浏览器打开工具</h2>
+      </div>
+    </div>
+    <div class="step-body">
+      <p>双击项目里的 <code>index.html</code>，或者打开部署好的 GitHub Pages 地址。推荐使用 <b>Chrome / Edge / Safari</b>，不需要安装任何插件。</p>
+      <ul class="points">
+        <li>左边是输入区，右边是体检报告区；</li>
+        <li>第一次用可以先点「载入示例」，看一遍完整效果；</li>
+        <li>所有解析都在浏览器本地完成，刷新页面即清空。</li>
+      </ul>
+      <div class="tip"><b>小提示</b><span>微信内置浏览器不会保留秀米的内联样式，请把链接复制到电脑浏览器再打开。</span></div>
+      <figure class="shot">
+        <div class="chrome"><i></i><i></i><i></i><span>秀米排版体检</span></div>
+        <img src="guide-shots/home.png" alt="首页">
+        <figcaption>首页：左侧放入图文，右侧等待报告。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head">
+      <div class="step-num">02</div>
+      <div>
+        <p class="step-kicker">Paste</p>
+        <h2>从秀米复制图文</h2>
+      </div>
+    </div>
+    <div class="step-body split reverse">
+      <figure class="shot">
+        <div class="chrome"><i></i><i></i><i></i><span>粘贴图文</span></div>
+        <img src="guide-shots/paste.png" alt="粘贴图文">
+        <figcaption>粘贴成功后，下方会显示「已接收 759 字 · 2 张图」。</figcaption>
+      </figure>
+      <div class="text">
+        <p>在秀米编辑区按 <b>Ctrl/⌘ + A</b> 全选，再按 <b>Ctrl/⌘ + C</b> 复制；回到本页，粘贴到「粘贴图文」区域。字号、底色、图片等样式会一起带过来。</p>
+        <ul class="points">
+          <li>也可以切到「HTML 源码」直接粘贴代码；</li>
+          <li>或者「上传文件」选择导出的 <code>.html</code>；</li>
+          <li>粘贴会替换当前内容，换文章重新粘贴即可。</li>
+        </ul>
+        <div class="tip"><b>小提示</b><span>尽量从秀米编辑区复制，不要从公众号后台复制——后台页面会清洗掉一部分排版样式。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head">
+      <div class="step-num">03</div>
+      <div>
+        <p class="step-kicker">Check</p>
+        <h2>点击「开始检测」</h2>
+      </div>
+    </div>
+    <div class="step-body split">
+      <div class="text">
+        <p>点击「开始检测」，或按 <b>Ctrl/⌘ + Enter</b>。几秒钟后会得到 0–100 分、问题分类和逐条建议。</p>
+        <ul class="points">
+          <li>先改<b>红色错误</b>，再看黄色警告；</li>
+          <li>提示项按精力处理，不必一次改完；</li>
+          <li>分数衡量的是「离规范有多远」，不是文章好坏。</li>
+        </ul>
+        <table class="score-table" aria-label="评分等级">
+          <tr><td>A 88–100</td><td>可直接送审</td></tr>
+          <tr><td>B 72–87</td><td>小修即可</td></tr>
+          <tr><td>C 55–71</td><td>需要重点修改</td></tr>
+          <tr><td>D &lt; 55</td><td>建议重新排版</td></tr>
+        </table>
+        <div class="tip"><b>小提示</b><span>报告里的「基准字号 / 行高 / 最小留白」是整篇的统计值，能快速看出全局问题。</span></div>
+      </div>
+      <figure class="shot">
+        <div class="chrome"><i></i><i></i><i></i><span>体检报告</span></div>
+        <img src="guide-shots/score.png" alt="体检报告">
+        <figcaption>得分、统计、色卡和问题清单会一起出现。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head">
+      <div class="step-num">04</div>
+      <div>
+        <p class="step-kicker">Locate</p>
+        <h2>按提示定位、逐条修改</h2>
+      </div>
+    </div>
+    <div class="step-body">
+      <p>每条问题都附了<b>规范依据</b>和<b>修改建议</b>。点击问题里的「第 N 段」，会打开 375px 手机宽度预览，并自动滚动、高亮到对应位置。</p>
+      <ul class="points">
+        <li>错误用红色实线框，警告用黄色虚线框，提示用绿色点线框；</li>
+        <li>顶部可按「错误 / 警告 / 提示」筛选，集中处理一类问题；</li>
+        <li>改完回秀米重新复制、重新检测，直到分数满意。</li>
+      </ul>
+      <figure class="shot wide-shot">
+        <div class="chrome"><i></i><i></i><i></i><span>标注预览 · 375px</span></div>
+        <img src="guide-shots/preview.png" alt="标注预览">
+        <figcaption>预览按手机宽度模拟，和真机可能有 1–2px 差异，不影响定位。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="step-head">
+      <div class="step-num">05</div>
+      <div>
+        <p class="step-kicker">Export</p>
+        <h2>拿色卡、导出报告</h2>
+      </div>
+    </div>
+    <div class="step-body export-grid">
+      <div class="text">
+        <p><b>文章色卡</b>会从文字、底色、线条和同源图片里提炼 6 种颜色，标注主色 / 强调色 / 文字色 / 浅色 / 辅助色。点色块即可复制 HEX，方便统一封面和后续推送的视觉。</p>
+        <div class="tool-strip">
+          <img src="guide-shots/palette.png" alt="文章色卡">
+        </div>
+        <p style="margin-top:22px"><b>三种导出方式</b>，按场景选：</p>
+        <ul class="points">
+          <li><b>下载报告图</b>：1080px 宽 PNG 长图，适合直接发群、发部长；</li>
+          <li><b>复制报告 / 下载 .md</b>：完整问题清单，适合存档、贴进任务文档；</li>
+          <li><b>预览标注</b>：和同事一起对着手机预览逐条改。</li>
+        </ul>
+        <div class="tool-strip">
+          <img src="guide-shots/toolbar.png" alt="报告工具栏">
+        </div>
+        <div class="tip"><b>小提示</b><span>报告图最多展示 10 条问题；如果问题更多，完整清单请用 Markdown 报告。</span></div>
+      </div>
+      <figure class="report-thumb">
+        <img src="report-image.png" alt="报告长图">
+        <figcaption>导出的报告长图（示例）</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>常见问题</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h3>粘贴后没有样式？</h3>
+        <p>确认是从秀米编辑区复制的富文本，而不是纯文本；换用 Chrome / Edge，别用微信内置浏览器。</p>
+      </div>
+      <div class="faq-item">
+        <h3>预览里图片裂了？</h3>
+        <p>预览需要联网加载秀米图床的图片；图片加载失败不影响字号、间距等检测。</p>
+      </div>
+      <div class="faq-item">
+        <h3>色卡颜色偏少？</h3>
+        <p>跨域图片浏览器读不到像素，会自动跳过，只用文字、底色和边框生成色卡。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-logo">
+        <img src="../assets/img/icon-512.png" alt="">
+        <div>
+          <b>秀米排版体检</b>
+          <span>南农植保青年 · 全媒体推送部</span>
+        </div>
+      </div>
+      <div class="footer-url">github.com/your-username/xiumi-layout-linter</div>
+    </div>
+    <div class="footer-note">
+      规则来自《全媒体推送部规范 · 格式规范》与《排版教程》。检测结果为初筛参考，终审请以人工判断为准。所有图文只在本地浏览器解析，不会上传。
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

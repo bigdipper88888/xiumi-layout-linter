@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="叶片与放大镜插画">
+  <rect width="640" height="400" fill="#f7f3e4"/>
+  <circle cx="520" cy="86" r="58" fill="#e8efdc"/>
+  <circle cx="98" cy="330" r="42" fill="#eef2e3"/>
+  <g transform="translate(150 78) rotate(18)">
+    <path d="M60 250C56 150 106 62 300 32c14 108-28 204-140 232-40 10-72 6-100-14Z" fill="#6f9c5c"/>
+    <path d="M60 250C56 150 106 62 300 32" fill="none" stroke="#4f7a44" stroke-width="6" stroke-linecap="round"/>
+    <g fill="none" stroke="#9dbf85" stroke-width="3" stroke-linecap="round" opacity=".8">
+      <path d="M112 232c44-44 88-86 142-124"/>
+      <path d="M148 222c24-52 52-92 94-130"/>
+      <path d="M180 196c8-44 24-78 54-110"/>
+    </g>
+    <g fill="#3f6337">
+      <circle cx="206" cy="144" r="6"/>
+      <circle cx="238" cy="118" r="4.5"/>
+      <circle cx="170" cy="180" r="5"/>
+    </g>
+  </g>
+  <g transform="translate(392 214)">
+    <circle cx="0" cy="0" r="76" fill="none" stroke="#22483a" stroke-width="9"/>
+    <circle cx="0" cy="0" r="66" fill="#eaf1e3" opacity=".35"/>
+    <path d="M-56 56L-98 102" stroke="#22483a" stroke-width="15" stroke-linecap="round"/>
+    <path d="M-22 10l30-30M-6 24l30-30" stroke="#8fb07a" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  </g>
+  <g fill="#c9b47d">
+    <circle cx="118" cy="86" r="3"/>
+    <circle cx="140" cy="110" r="2"/>
+    <circle cx="86" cy="120" r="2"/>
+  </g>
+</svg>

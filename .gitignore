@@ -1,0 +1,15 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# 依赖（本项目无依赖，防止误提交）
+node_modules/
+
+# 本地调试产物
+_test-dom.html
+_diag*.html
+*.log

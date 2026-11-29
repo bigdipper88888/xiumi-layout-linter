@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>TESTS running</title>
+  <style>
+    body { font-family: "Microsoft YaHei", sans-serif; padding: 24px; background: #f5f1e6; color: #17251d; }
+    pre { padding: 16px; border-radius: 10px; background: #fffdf8; border: 1px solid #ddd7c5; line-height: 1.7; white-space: pre-wrap; }
+    .pass { color: #1d6b47; }
+    .fail { color: #bf4a36; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <h1>analyzer 规则测试</h1>
+  <p>本页在浏览器中运行，检测规则引擎是否按预期工作。</p>
+  <pre id="out">running…</pre>
+
+  <script src="../assets/js/analyzer.js"></script>
+  <script src="../assets/js/report-image.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const results = [];
+      function assert(name, condition, detail) {
+        results.push({ name: name, pass: Boolean(condition), detail: detail || '' });
+      }
+
+      const BASE = function (inner) {
+        return '<section style="padding:0 20px;background-color:#ffffff;color:#333333;">' + inner + '</section>';
+      };
+
+      const SIGNATURE =
+        '<section style="text-align:center;font-size:12px;color:#7f8d7c;line-height:2;margin-top:12px;">' +
+          '<p style="margin:0;">图文来源 | 植物保护学院</p>' +
+          '<p style="margin:0;">编辑 | 张三</p>' +
+          '<p style="margin:0;">校对 | 李四</p>' +
+          '<p style="margin:0;">审核 | 陈志亮（党委副书记）</p>' +
+        '</section>';
+
+      const IMG = 'data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22640%22 height=%22400%22%3E%3Crect width=%22640%22 height=%22400%22 fill=%22%23dfe9df%22/%3E%3C/svg%3E';
+
+      const GOOD =
+        '<section style="padding:0 20px;background-color:#ffffff;color:#333333;">' +
+          '<section style="text-align:center;margin:10px 0 16px;">' +
+            '<section style="font-size:11px;color:#81937f;letter-spacing:2px;">植物保护学院</section>' +
+            '<section style="font-size:24px;font-weight:700;color:#173f2b;line-height:1.5;">稻田里的暑假</section>' +
+          '</section>' +
+          '<section style="margin:18px 0 10px;">' +
+            '<section style="font-size:20px;font-weight:700;color:#1d4a33;line-height:1.5;">一、走进田间</section>' +
+          '</section>' +
+          '<section style="font-size:16px;line-height:1.9;letter-spacing:0.5px;color:#333333;margin-bottom:12px;">' +
+            '<p style="margin:0;text-indent:2em;">七月的风掠过稻田，卷起一层层绿浪。实践团一行十二人走进浦口区永宁街道，围绕水稻病虫害绿色防控开展调研。</p>' +
+          '</section>' +
+          '<section style="font-size:16px;line-height:1.9;letter-spacing:0.5px;color:#333333;margin-bottom:12px;">' +
+            '<p style="margin:0;text-indent:2em;">队员们分成三组，在六块监测田里每隔五米取一个样点，累计调查水稻一千二百余株，并第一次独立完成虫情分级记录。</p>' +
+          '</section>' +
+          '<section style="font-size:16px;line-height:1.9;letter-spacing:0.5px;color:#333333;margin-bottom:12px;">' +
+            '<p style="margin:0;text-indent:2em;">带队老师提醒大家：<strong style="color:#1d4a33;">数据宁可慢一点，也不能凭印象填</strong>。太阳落山时，笔记本上已写满密密麻麻的数据。</p>' +
+          '</section>' +
+          '<section style="margin:16px 0 10px;">' +
+            '<span style="display:inline-block;font-size:18px;font-weight:700;color:#1d4a33;background-color:#e7f0e2;padding:3px 9px;">取样小记</span>' +
+          '</section>' +
+          '<section style="font-size:16px;line-height:1.9;letter-spacing:0.5px;color:#333333;margin-bottom:12px;">' +
+            '<p style="margin:0;text-indent:2em;">取样不是走一圈那么简单。每块田都要记录品种、生育期、虫态和天敌数量，还要避开刚刚施过药的区域。</p>' +
+          '</section>' +
+          '<section style="text-align:center;margin:18px 0;">' +
+            '<img src="' + IMG + '" style="width:82%;display:block;margin:0 auto;" alt="示例图片">' +
+          '</section>' +
+          SIGNATURE +
+        '</section>';
+
+      function hasRule(result, rule, severity) {
+        return result.issues.some(function (issue) {
+          return issue.rule === rule && (!severity || issue.severity === severity);
+        });
+      }
+
+      const cases = [
+        {
+          name: '合规样例',
+          html: GOOD,
+          check: function (r) {
+            const bad = r.issues.filter(function (i) { return i.severity !== 'info'; });
+            assert('合规样例没有错误/警告', bad.length === 0, bad.map(function (i) { return i.rule; }).join(', '));
+            assert('合规样例得分不低于 88', r.score >= 88, 'score=' + r.score);
+            assert('合规样例识别到标题', r.stats.headings >= 2, 'headings=' + r.stats.headings);
+            assert('合规样例基准字号为 16', r.stats.baseSize === 16, 'base=' + r.stats.baseSize);
+            assert('合规样例能提炼出至少 3 种颜色', r.palette.length >= 3, 'palette=' + r.palette.map(function (p) { return p.hex; }).join(','));
+            assert('色卡都是标准十六进制', r.palette.every(function (p) { return /^#[0-9A-F]{6}$/.test(p.hex); }));
+            assert('色卡包含主色', r.palette.some(function (p) { return p.role === '主色'; }));
+          }
+        },
+        {
+          name: '空格缩进',
+          html: BASE('<section style="font-size:16px;line-height:1.9;"><p style="margin:0;">　　这是一段用全角空格代替首行缩进的正文，长度肯定超过二十五个字，用来触发对应的检测规则。</p></section>'),
+          check: function (r) { assert('行首空格 → indent-space 错误', hasRule(r, 'indent-space', 'error')); }
+        },
+        {
+          name: '竖线格式',
+          html: BASE(SIGNATURE.replace('编辑 | 张三', '编辑|张三')),
+          check: function (r) { assert('竖线两侧无空格 → pipe 错误', hasRule(r, 'pipe', 'error')); }
+        },
+        {
+          name: '全角竖线',
+          html: BASE(SIGNATURE.replace('校对 | 李四', '校对 ｜ 李四')),
+          check: function (r) { assert('全角竖线 → pipe 警告', hasRule(r, 'pipe', 'warn')); }
+        },
+        {
+          name: '正文字号',
+          html: BASE('<section style="font-size:18px;line-height:1.9;"><p style="margin:0;text-indent:2em;">这段正文被设置成了十八号字，明显偏离基础字号十六，应该被规则识别出来并提示修改。</p></section>'),
+          check: function (r) {
+            assert('18px 正文 → font-size 错误', hasRule(r, 'font-size', 'error'));
+            const issue = r.issues.filter(function (i) { return i.rule === 'font-size'; })[0];
+            assert('问题样本带可定位编号', Boolean(issue && issue.samples[0] && /^lx/.test(issue.samples[0].lintId)));
+            assert('预览中打上错误标记', r.previewHtml.indexOf('data-lint-sev="error"') !== -1);
+          }
+        },
+        {
+          name: '行间距',
+          html: BASE('<section style="font-size:16px;line-height:1.4;"><p style="margin:0;text-indent:2em;">这段正文的行高只有一点四，阅读起来会非常拥挤，规范要求行间距保持在一点八到二点二之间。</p></section>'),
+          check: function (r) { assert('1.4 行高 → line-height 警告', hasRule(r, 'line-height', 'warn')); }
+        },
+        {
+          name: '缺少署名',
+          html: BASE('<section style="font-size:16px;line-height:1.9;"><p style="margin:0;text-indent:2em;">这是一篇没有结尾署名的文章，正文长度足够，应该触发署名缺失的检测规则。</p></section>'),
+          check: function (r) { assert('无署名 → signature 错误', hasRule(r, 'signature', 'error')); }
+        },
+        {
+          name: '首行缩进缺失',
+          html: BASE('<section style="font-size:16px;line-height:1.9;"><p style="margin:0;">这是一段没有首行缩进的正文，长度超过二十五个字，应该被识别为缺少段落缩进。</p></section>'),
+          check: function (r) { assert('无缩进 → indent 警告', hasRule(r, 'indent', 'warn')); }
+        },
+        {
+          name: '图片超宽',
+          html: BASE('<section style="font-size:16px;line-height:1.9;"><p style="margin:0;text-indent:2em;">下面这张图片被设置成百分之一百二十的宽度，会撑出屏幕，应该被规则拦截并提示。</p><img src="' + IMG + '" style="width:120%;display:block;" alt="超宽图片"></section>'),
+          check: function (r) { assert('120% 图片 → image-width 错误', hasRule(r, 'image-width', 'error')); }
+        },
+        {
+          name: '莫名空格空行',
+          html: BASE('<section style="font-size:16px;line-height:1.9;"><p style="margin:0;text-indent:2em;">正文里有两个空格  ，还有标点前的空格 ，以及写在行尾的空格 </p><p style="margin:0;"><br><br></p></section>'),
+          check: function (r) { assert('空格与空行 → stray 警告', hasRule(r, 'stray', 'warn')); }
+        }
+      ];
+
+      async function run() {
+        let goodResult = null;
+        for (let i = 0; i < cases.length; i += 1) {
+          const item = cases[i];
+          try {
+            const result = await XiumiLinter.analyze(item.html);
+            item.check(result);
+            if (item.name === '合规样例') goodResult = result;
+            assert(item.name + ' · 预览标注已生成', result.previewHtml.indexOf('data-lint-id') !== -1);
+          } catch (error) {
+            assert(item.name + ' · 执行', false, error && error.message);
+          }
+        }
+
+        if (goodResult) {
+          try {
+            const canvas = XiumiReportImage.render(goodResult);
+            assert('报告图片宽度为 1080', canvas.width === 1080, 'width=' + canvas.width);
+            const context = canvas.getContext('2d');
+            const points = [[10, 10], [540, 300], [100, 650], [900, 650], [100, 950]];
+            const seen = new Set(points.map(function (point) {
+              const pixel = context.getImageData(point[0], point[1], 1, 1).data;
+              return pixel[0] + ',' + pixel[1] + ',' + pixel[2];
+            }));
+            assert('报告图片已绘制内容', canvas.height > 1000 && seen.size >= 3, 'height=' + canvas.height + ', colors=' + seen.size);
+          } catch (error) {
+            assert('报告图片生成', false, error && error.message);
+          }
+        }
+
+        const sanitized = XiumiLinter.sanitize('<p onclick="bad()">文字</p><scr' + 'ipt>bad()</scr' + 'ipt><img src="x" onerror="bad()"><a href="javascript:bad()">链接</a>');
+        assert('清洗脚本与事件属性', sanitized.body.innerHTML.indexOf('onclick') === -1 && sanitized.body.innerHTML.indexOf('onerror') === -1 && sanitized.body.innerHTML.indexOf('javascript:') === -1, sanitized.body.innerHTML);
+
+        const passed = results.filter(function (r) { return r.pass; }).length;
+        const failed = results.length - passed;
+        const lines = results.map(function (r) {
+          return (r.pass ? 'PASS ' : 'FAIL ') + r.name + (r.detail ? '  [' + r.detail + ']' : '');
+        });
+        document.getElementById('out').innerHTML = lines.join('\n') +
+          '\n\n' + passed + ' / ' + results.length + ' 项通过' + (failed ? '，' + failed + ' 项失败' : '');
+        document.title = failed === 0 ? 'TESTS PASS ' + passed + '/' + results.length : 'TESTS FAIL ' + failed + '/' + results.length;
+        window.__TEST_DONE__ = true;
+      }
+
+      run();
+    })();
+  </script>
+</body>
+</html>

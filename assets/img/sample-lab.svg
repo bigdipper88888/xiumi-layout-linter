@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="实验室器皿插画">
+  <rect width="640" height="400" fill="#f4f1e1"/>
+  <rect x="0" y="286" width="640" height="114" fill="#e7dfc9"/>
+  <rect x="0" y="286" width="640" height="10" fill="#d6cbae"/>
+  <g stroke="#c6cfba" stroke-width="3" fill="none" opacity=".8">
+    <path d="M76 58h150v150H76z"/>
+    <path d="M456 58h112v112H456z"/>
+  </g>
+  <path d="M76 58h150v150H76z" fill="#eaf1e0" opacity=".55"/>
+  <g>
+    <path d="M250 118h44v58l38 84a14 14 0 0 1-13 20h-94a14 14 0 0 1-13-20l38-84Z" fill="#fbf8ec" stroke="#2f5747" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M238 226h68l18 40a10 10 0 0 1-9 14h-86a10 10 0 0 1-9-14Z" fill="#7fa863"/>
+    <path d="M246 118h52" stroke="#2f5747" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M368 148h40v38l30 64a12 12 0 0 1-11 18h-78a12 12 0 0 1-11-18l30-64Z" fill="#fbf8ec" stroke="#2f5747" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M358 226h60l14 28a9 9 0 0 1-8 14h-72a9 9 0 0 1-8-14Z" fill="#b6c98f"/>
+    <path d="M364 148h48" stroke="#2f5747" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M500 190h52v50h-52z" fill="#fbf8ec" stroke="#2f5747" stroke-width="5"/>
+    <path d="M500 214h52v26h-52z" fill="#9cbb78"/>
+    <path d="M512 190v-24h28v24" fill="none" stroke="#2f5747" stroke-width="5"/>
+  </g>
+  <g fill="#557d47">
+    <path d="M112 246c14-44 44-62 84-62-10 34-38 56-84 62Z"/>
+    <path d="M112 246c-2-34 10-56 30-70 8 26 2 50-30 70Z"/>
+    <path d="M118 246c22 6 40 2 56-10" fill="none" stroke="#3f6337" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g fill="#c9b47d" opacity=".9">
+    <circle cx="420" cy="92" r="3"/>
+    <circle cx="444" cy="112" r="2"/>
+    <circle cx="402" cy="120" r="2.4"/>
+  </g>
+</svg>
