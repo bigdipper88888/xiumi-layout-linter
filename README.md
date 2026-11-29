@@ -67,7 +67,9 @@
 
 ### 方式二：在线使用（GitHub Pages）
 
-部署完成后访问 `https://<你的用户名>.github.io/xiumi-layout-linter/`。
+已部署的在线版：<https://bigdipper88888.github.io/xiumi-layout-linter/>
+
+自己部署时访问 `https://<你的用户名>.github.io/xiumi-layout-linter/`。
 
 ### 三步完成一次体检
 
