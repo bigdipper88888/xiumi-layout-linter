@@ -173,12 +173,15 @@
       const lazy = img.getAttribute('data-src') || img.getAttribute('data-original') ||
         img.getAttribute('data-actualsrc') || img.getAttribute('data-lazy-src');
       let src = (img.getAttribute('src') || '').trim();
-      const placeholder = !src || /^about:blank/i.test(src) ||
-        (/^data:image\/(gif|png|svg\+xml)/i.test(src) && src.length < 700);
-      if (lazy && placeholder) src = lazy.trim();
+      // 有 data-src 时优先使用它：微信文章的 src 经常只是缩略图或占位图
+      if (lazy && lazy.trim()) src = lazy.trim();
 
       if (src.indexOf('//') === 0) src = 'https:' + src;
       if (/^http:\/\/([^/]+\.)?qpic\.cn/i.test(src)) src = src.replace(/^http:/i, 'https:');
+      // 微信图床的 /64、/128 缩略路径会返回 400，换成可用的 /640
+      if (/^https:\/\/[^/]*qpic\.cn\//i.test(src)) {
+        src = src.replace(/\/(?:64|128)(?=[?#]|$)/, '/640');
+      }
       if (src) img.setAttribute('src', src);
       if (/qpic\.cn|mmbiz/i.test(src)) img.setAttribute('referrerpolicy', 'no-referrer');
       img.setAttribute('loading', 'eager');

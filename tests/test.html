@@ -184,6 +184,9 @@
         const sanitized = XiumiLinter.sanitize('<p onclick="bad()">文字</p><scr' + 'ipt>bad()</scr' + 'ipt><img src="x" onerror="bad()"><a href="javascript:bad()">链接</a>');
         assert('清洗脚本与事件属性', sanitized.body.innerHTML.indexOf('onclick') === -1 && sanitized.body.innerHTML.indexOf('onerror') === -1 && sanitized.body.innerHTML.indexOf('javascript:') === -1, sanitized.body.innerHTML);
 
+        const thumb = XiumiLinter.sanitize('<img src="https://mmbiz.qpic.cn/mmbiz_png/abc/64?wx_fmt=png">');
+        assert('微信缩略图路径改为 /640', thumb.querySelector('img').getAttribute('src').indexOf('/640?wx_fmt=png') !== -1, thumb.querySelector('img').getAttribute('src'));
+
         const passed = results.filter(function (r) { return r.pass; }).length;
         const failed = results.length - passed;
         const lines = results.map(function (r) {
